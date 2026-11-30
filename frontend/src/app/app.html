@@ -1,0 +1,58 @@
+<div class="container">
+  <h2>Sistema de Matrícula Vehicular</h2>
+
+  <form (ngSubmit)="registrar()" class="formulario">
+    <div class="fila">
+      <label>Placa:</label>
+      <input type="text" [(ngModel)]="placa" name="placa" placeholder="ABC-123" required />
+    </div>
+
+    <div class="fila">
+      <label>Propietario:</label>
+      <input type="text" [(ngModel)]="propietario" name="propietario" placeholder="Ana Perez" required />
+    </div>
+
+    <div class="fila">
+      <label>Marca:</label>
+      <input type="text" [(ngModel)]="marca" name="marca" placeholder="Audi" required />
+    </div>
+
+    <div class="fila">
+      <label>Año de fabricación:</label>
+      <input type="number" [(ngModel)]="fabricacion" name="fabricacion" required />
+    </div>
+
+    <div class="fila">
+      <label>Valor comercial:</label>
+      <input type="number" [(ngModel)]="valor_comercial" name="valor_comercial" min="0" step="0.01" required />
+    </div>
+
+    <button type="submit">Registrar</button>
+  </form>
+
+  @if (mensajeError()) {
+    <p class="error">{{ mensajeError() }}</p>
+  }
+
+  <h3>Vehículos Registrados</h3>
+
+  <div class="lista">
+    @for (v of vehiculos(); track v.placa) {
+      <div class="card" [class.alerta-naranja]="(v.impuesto || 0) > 500">
+        <p><strong>Placa:</strong> {{ v.placa }}</p>
+        <p><strong>Propietario:</strong> {{ v.propietario }}</p>
+        <p><strong>Marca:</strong> {{ v.marca }}</p>
+        <p><strong>Fabricación:</strong> {{ v.fabricacion }}</p>
+        <p><strong>Valor Comercial:</strong> ${{ v.valor_comercial }}</p>
+        <p><strong>Impuesto:</strong> ${{ v.impuesto }}</p>
+        <p><strong>Código Revisión:</strong> {{ v.codigo_revision }}</p>
+
+        @if ((v.impuesto || 0) > 500) {
+          <div class="advertencia">
+            Impuesto mayor a USD 500
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>
